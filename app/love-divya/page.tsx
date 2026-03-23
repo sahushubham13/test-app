@@ -13,7 +13,7 @@ export default function LoveDivyaPage() {
 
   return (
     <div className="proposal-page-bg proposal-mobile-frame text-foreground">
-      <ProposalExperience divyaImages={divyaImages} />
+      <ProposalExperience partnerName="Divya" images={divyaImages} />
     </div>
   );
 }

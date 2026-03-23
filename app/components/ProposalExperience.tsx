@@ -145,7 +145,8 @@ function Reveal({
 }
 
 type ProposalExperienceProps = {
-  divyaImages?: string[];
+  partnerName?: string;
+  images?: string[];
 };
 
 const HEART_PATH =
@@ -205,8 +206,8 @@ function layoutPhotosOnHeart(count: number): { leftPct: number; topPct: number; 
 
   /* Keep centres inset so translate(-50%,-50%) polaroids don’t clip off narrow screens */
   return pts.map((p) => {
-    const leftPct = 18 + ((p.x - minX) / rangeX) * 64;
-    const topPct = 14 + ((maxY - p.y) / rangeY) * 72;
+    const leftPct = 12 + ((p.x - minX) / rangeX) * 76;
+    const topPct = 10 + ((maxY - p.y) / rangeY) * 80;
     const depth = (p.y - minY) / rangeY;
     const z = 4 + Math.round(depth * 14);
     return { leftPct, topPct, z };
@@ -282,7 +283,7 @@ function HeartCollageBackdrop() {
   );
 }
 
-function DivyaGallery({ images, reducedMotion }: { images: string[]; reducedMotion: boolean }) {
+function Gallery({ images, partnerName, reducedMotion }: { images: string[]; partnerName: string; reducedMotion: boolean }) {
   const heartSlots = useMemo(() => layoutPhotosOnHeart(images.length), [images.length]);
 
   if (images.length === 0) return null;
@@ -355,7 +356,7 @@ function DivyaGallery({ images, reducedMotion }: { images: string[]; reducedMoti
                     }
                   >
                     <figure
-                      className="proposal-divya-card proposal-polaroid proposal-polaroid-compact proposal-polaroid-in-heart proposal-polaroid-motion m-0 w-[clamp(6.25rem,34vw,8.75rem)] sm:w-[8.75rem]"
+                      className="proposal-divya-card proposal-polaroid proposal-polaroid-compact proposal-polaroid-in-heart proposal-polaroid-motion m-0 w-[clamp(5.5rem,30vw,7.5rem)] sm:w-[7.5rem]"
                       style={
                         {
                           "--photo-i": i,
@@ -366,7 +367,7 @@ function DivyaGallery({ images, reducedMotion }: { images: string[]; reducedMoti
                       <div className="proposal-polaroid-photo-wrap relative bg-rose-50/50">
                         <Image
                           src={src}
-                          alt={`${PARTNER_NAME} — a memory I treasure`}
+                          alt={`${partnerName} — a memory I treasure`}
                           fill
                           className="object-cover object-top origin-top transition duration-700 ease-out hover:scale-[1.04] active:scale-[1.06] sm:active:scale-100"
                           sizes="(max-width: 639px) min(34vw, 148px), 148px"
@@ -420,7 +421,7 @@ function DivyaGallery({ images, reducedMotion }: { images: string[]; reducedMoti
   );
 }
 
-export default function ProposalExperience({ divyaImages = [] }: ProposalExperienceProps) {
+export default function ProposalExperience({ partnerName = "Divya", images = [] }: ProposalExperienceProps) {
   const reducedMotion = usePrefersReducedMotion();
   const [noClicks, setNoClicks] = useState(0);
   const [saidYes, setSaidYes] = useState(false);
@@ -439,7 +440,7 @@ export default function ProposalExperience({ divyaImages = [] }: ProposalExperie
           className={`proposal-hero text-center ${reducedMotion ? "opacity-100" : ""}`}
         >
           <p className="font-display text-2xl text-rose-600/90 sm:text-3xl md:text-4xl">
-            For {PARTNER_NAME},
+            For {partnerName},
           </p>
           <h1 className="mt-3 font-handwriting text-4xl leading-tight text-[#6b4c7a] sm:text-5xl md:text-6xl lg:text-7xl">
             Tumhare saath har din ghar jaisa — sukoon wala, apna sa.
@@ -450,7 +451,7 @@ export default function ProposalExperience({ divyaImages = [] }: ProposalExperie
           </p>
         </header>
 
-        <DivyaGallery images={divyaImages} reducedMotion={reducedMotion} />
+        <Gallery images={images} partnerName={partnerName} reducedMotion={reducedMotion} />
 
         <Reveal>
           <article className="proposal-glass rounded-3xl p-6 shadow-lg sm:p-8">
