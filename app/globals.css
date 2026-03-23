@@ -1,0 +1,761 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf5ff;
+  --foreground: #3b2a4a;
+  --proposal-pink: #fce7f3;
+  --proposal-lavender: #ede9fe;
+  --proposal-rose: #fda4af;
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-shadow: 0 8px 32px rgba(139, 92, 168, 0.12),
+    0 2px 8px rgba(244, 114, 182, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-handwriting: var(--font-caveat), cursive;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proposal-heart-float,
+  .proposal-sparkle,
+  .proposal-hero,
+  .proposal-reveal,
+  .proposal-slide-in,
+  .proposal-polaroid-motion,
+  .proposal-photo-shine,
+  .proposal-lovers-svg,
+  .proposal-gallery-mini-heart,
+  .proposal-lovers-glow {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .proposal-polaroid-corner {
+    animation: none !important;
+  }
+
+  .proposal-on-photo-heart,
+  .proposal-photo-whisper {
+    animation: none !important;
+  }
+
+  .proposal-photo-whisper {
+    opacity: 1 !important;
+  }
+
+  .proposal-heart-outline-path,
+  .proposal-heart-slot-float,
+  .proposal-heart-cluster-breathe {
+    animation: none !important;
+  }
+
+  .proposal-heart-slot-float {
+    will-change: auto !important;
+  }
+
+  .proposal-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .proposal-slide-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .proposal-polaroid-motion {
+    opacity: 1 !important;
+    transform: rotate(var(--tilt, 0deg)) !important;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Page atmosphere */
+.proposal-page-bg {
+  background:
+    radial-gradient(ellipse 130% 90% at 50% -25%, #fce7f3 0%, transparent 55%),
+    radial-gradient(ellipse 90% 60% at 110% 40%, #ede9fe 0%, transparent 50%),
+    radial-gradient(ellipse 85% 55% at -10% 75%, #fdf2f8 0%, transparent 48%),
+    linear-gradient(168deg, #faf5ff 0%, #fff1f2 38%, #fdf4ff 55%, #f5f3ff 100%);
+  min-height: 100dvh;
+}
+
+/* Narrow phones: no horizontal bleed, cleaner scroll (touch still works) */
+@media (max-width: 639px) {
+  html:has(.proposal-mobile-frame),
+  body:has(.proposal-mobile-frame) {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body:has(.proposal-mobile-frame) {
+    scrollbar-width: none;
+  }
+
+  body:has(.proposal-mobile-frame)::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Floating hearts */
+@keyframes proposal-heart-float {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--heart-opacity, 0.4);
+  }
+  50% {
+    transform: translateY(-52vh) translateX(12px) rotate(12deg);
+  }
+  100% {
+    transform: translateY(-110vh) translateX(-8px) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+.proposal-heart-float {
+  animation: proposal-heart-float linear infinite;
+  --heart-opacity: inherit;
+}
+
+/* Sparkles */
+@keyframes proposal-sparkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.4);
+  }
+}
+
+.proposal-sparkle {
+  animation: proposal-sparkle 3s ease-in-out infinite;
+}
+
+/* Hero entrance */
+@keyframes proposal-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.proposal-hero {
+  animation: proposal-hero-in 1s ease-out both;
+}
+
+.proposal-hero > *:nth-child(1) {
+  animation: proposal-hero-in 0.9s ease-out 0.1s both;
+}
+.proposal-hero > *:nth-child(2) {
+  animation: proposal-hero-in 1s ease-out 0.28s both;
+}
+.proposal-hero > *:nth-child(3) {
+  animation: proposal-hero-in 1s ease-out 0.45s both;
+}
+
+/* Scroll reveal */
+.proposal-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proposal-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.proposal-reveal-delay-1.proposal-reveal-visible {
+  transition-delay: 80ms;
+}
+
+.proposal-reveal-delay-2.proposal-reveal-visible {
+  transition-delay: 140ms;
+}
+
+/* Glass + soft neumorphic lift */
+.proposal-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 250, 252, 0.55) 50%,
+    rgba(250, 245, 255, 0.62) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.proposal-glass-alt {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(253, 242, 248, 0.5) 45%,
+    rgba(245, 243, 255, 0.58) 100%
+  );
+}
+
+/* Gradient question text */
+.proposal-gradient-heading {
+  background: linear-gradient(100deg, #e11d48, #db2777, #c026d3, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Timeline slide */
+@keyframes proposal-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.proposal-reveal-visible .proposal-slide-in:nth-child(1) {
+  animation: proposal-slide-in 0.65s ease-out 0.05s both;
+}
+.proposal-reveal-visible .proposal-slide-in:nth-child(2) {
+  animation: proposal-slide-in 0.65s ease-out 0.2s both;
+}
+.proposal-reveal-visible .proposal-slide-in:nth-child(3) {
+  animation: proposal-slide-in 0.65s ease-out 0.35s both;
+}
+
+.proposal-slide-in {
+  opacity: 0;
+}
+
+/* CTA buttons */
+.proposal-btn-yes {
+  background: linear-gradient(135deg, #f472b6 0%, #e879f9 45%, #a78bfa 100%);
+  box-shadow:
+    0 4px 20px rgba(236, 72, 153, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.proposal-btn-yes:hover {
+  box-shadow:
+    0 8px 28px rgba(236, 72, 153, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.proposal-btn-no {
+  box-shadow: 2px 2px 8px rgba(168, 85, 128, 0.08), -1px -1px 6px rgba(255, 255, 255, 0.7);
+}
+
+/* Heart-shaped photo collage */
+.proposal-heart-collage-shell {
+  padding-bottom: 0.5rem;
+}
+
+.proposal-heart-collage-inner {
+  overflow: visible;
+}
+
+/*
+ * Anchor each polaroid at (left%, top%) with translate(-50%,-50%) on the SAME
+ * element (Tailwind on the slot). Inner only animates translateY — avoids
+ * 0×0 boxes + competing transforms that stack all photos in one spot.
+ */
+.proposal-heart-slot {
+  width: max-content;
+  max-width: none;
+}
+
+.proposal-heart-slot-inner {
+  width: max-content;
+}
+
+.proposal-heart-slot-float {
+  animation: proposal-heart-slot-float 5s ease-in-out infinite;
+}
+
+@keyframes proposal-heart-slot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes proposal-heart-slot-float-mobile {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.proposal-heart-cluster-breathe {
+  animation: proposal-heart-cluster-breathe 8s ease-in-out infinite;
+  transform-origin: 50% 55%;
+}
+
+@keyframes proposal-heart-cluster-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 639px) {
+  .proposal-heart-collage-shell--mobile {
+    max-width: 100%;
+    overflow-x: clip;
+    padding-left: 0.125rem;
+    padding-right: 0.125rem;
+  }
+
+  /* Whole-heart scale caused edge overflow on small screens */
+  .proposal-heart-cluster-breathe {
+    animation: none !important;
+  }
+
+  .proposal-heart-slot-float {
+    animation: proposal-heart-slot-float-mobile 4.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .proposal-polaroid-compact {
+    padding: 8px 8px 6px;
+  }
+
+  .proposal-polaroid-compact .proposal-polaroid-caption {
+    padding-top: 7px;
+    font-size: 0.9rem;
+  }
+
+  .proposal-photo-whisper--compact {
+    padding: 10px 5px 6px;
+    font-size: clamp(0.66rem, 2.8vw, 0.88rem);
+  }
+
+  .proposal-reveal-visible .proposal-polaroid-in-heart {
+    animation: proposal-polaroid-pop-mobile 0.95s cubic-bezier(0.33, 1.35, 0.64, 1) calc(var(--photo-i, 0) * 0.1s) forwards;
+  }
+}
+
+@keyframes proposal-polaroid-pop-mobile {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.82) rotate(var(--tilt, 0deg));
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.06) rotate(var(--tilt, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
+  }
+}
+
+.proposal-heart-outline-path {
+  stroke-dasharray: 8 6;
+  animation: proposal-heart-outline-dance 14s linear infinite;
+}
+
+@keyframes proposal-heart-outline-dance {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+/* Smaller polaroids inside the heart */
+.proposal-polaroid-compact {
+  padding: 6px 6px 4px;
+}
+
+.proposal-polaroid-compact .proposal-polaroid-caption {
+  padding-top: 5px;
+  font-size: 0.78rem;
+}
+
+.proposal-polaroid-corner--sm {
+  top: 3px;
+  right: 5px;
+  font-size: 10px;
+}
+
+.proposal-photo-whisper--compact {
+  padding: 8px 4px 5px;
+  font-size: clamp(0.58rem, 2.1vw, 0.72rem);
+}
+
+.proposal-on-photo-heart--sm.proposal-on-photo-heart--a {
+  font-size: 11px;
+  bottom: 32%;
+}
+
+.proposal-on-photo-heart--sm.proposal-on-photo-heart--b {
+  font-size: 9px;
+}
+
+.proposal-on-photo-heart--sm.proposal-on-photo-heart--c {
+  font-size: 14px;
+  bottom: 12%;
+}
+
+.proposal-on-photo-heart--sm.proposal-on-photo-heart--d {
+  font-size: 8px;
+}
+
+/* —— Lovers gallery: polaroid + romantic motion —— */
+.proposal-gallery-wrap {
+  position: relative;
+}
+
+.proposal-gallery-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 55%;
+  background: radial-gradient(ellipse 70% 80% at 50% 0%, rgba(251, 207, 232, 0.45) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.proposal-lovers-glow {
+  animation: proposal-lovers-glow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes proposal-lovers-glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(244, 114, 182, 0.35));
+    opacity: 0.9;
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(192, 132, 252, 0.45));
+    opacity: 1;
+  }
+}
+
+.proposal-lovers-svg {
+  animation: proposal-lovers-float 5s ease-in-out infinite;
+  color: #db2777;
+}
+
+@keyframes proposal-lovers-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.proposal-gallery-mini-heart {
+  position: absolute;
+  font-size: 11px;
+  color: rgba(244, 114, 182, 0.55);
+  animation: proposal-mini-heart 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes proposal-mini-heart {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+/* Polaroid frame */
+.proposal-polaroid {
+  position: relative;
+  padding: 11px 11px 8px;
+  background: linear-gradient(158deg, #ffffff 0%, #fff7fb 48%, #fdf2f8 100%);
+  border-radius: 4px;
+  box-shadow:
+    0 2px 4px rgba(91, 33, 77, 0.06),
+    0 14px 32px rgba(139, 92, 168, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset;
+}
+
+.proposal-polaroid-photo-wrap {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Keep faces / heads visible: anchor crop from the top, not the middle */
+.proposal-polaroid-photo-wrap img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Hearts + romantic line on each photo */
+.proposal-on-photo-heart {
+  position: absolute;
+  pointer-events: none;
+  line-height: 1;
+  user-select: none;
+  color: rgba(255, 240, 246, 0.92);
+  text-shadow:
+    0 0 10px rgba(244, 114, 182, 0.85),
+    0 1px 3px rgba(91, 33, 77, 0.45);
+  filter: drop-shadow(0 2px 4px rgba(190, 24, 93, 0.25));
+}
+
+.proposal-on-photo-heart--a {
+  left: 7%;
+  bottom: 26%;
+  font-size: 15px;
+  animation: proposal-on-heart-drift 7s ease-in-out infinite;
+}
+
+.proposal-on-photo-heart--b {
+  right: 9%;
+  top: 14%;
+  font-size: 12px;
+  opacity: 0.88;
+  animation: proposal-on-heart-twinkle 3.2s ease-in-out infinite;
+}
+
+.proposal-on-photo-heart--c {
+  left: 44%;
+  bottom: 14%;
+  font-size: 20px;
+  animation: proposal-on-heart-beat 2.2s ease-in-out infinite;
+}
+
+.proposal-on-photo-heart--d {
+  left: 12%;
+  top: 10%;
+  font-size: 10px;
+  opacity: 0.75;
+  animation: proposal-on-heart-orbit 9s linear infinite;
+}
+
+@keyframes proposal-on-heart-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1) rotate(-6deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(6px, -16px) scale(1.12) rotate(4deg);
+    opacity: 1;
+  }
+}
+
+@keyframes proposal-on-heart-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.35) rotate(8deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes proposal-on-heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.28);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.18);
+  }
+  48% {
+    transform: scale(1);
+  }
+}
+
+@keyframes proposal-on-heart-orbit {
+  0% {
+    transform: rotate(0deg) translateX(4px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(4px) rotate(-360deg);
+  }
+}
+
+.proposal-photo-hearts-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.proposal-photo-whisper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  margin: 0;
+  padding: 14px 10px 10px;
+  text-align: center;
+  font-size: clamp(0.8rem, 2.8vw, 1.05rem);
+  line-height: 1.25;
+  color: #fff;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  text-shadow:
+    0 1px 5px rgba(59, 20, 48, 0.75),
+    0 0 18px rgba(244, 114, 182, 0.55);
+  background: linear-gradient(to top, rgba(80, 25, 60, 0.62) 0%, rgba(80, 25, 60, 0.22) 55%, transparent 100%);
+  animation: proposal-whisper-pulse 5s ease-in-out infinite;
+}
+
+@keyframes proposal-whisper-pulse {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.proposal-photo-shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* below floating hearts so ♥ stay vivid */
+  background: linear-gradient(
+    108deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.5) 48%,
+    transparent 62%
+  );
+  background-size: 220% 100%;
+  animation: proposal-shine-sweep 5s ease-in-out infinite;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes proposal-shine-sweep {
+  0%,
+  100% {
+    background-position: 130% 0;
+  }
+  50% {
+    background-position: -30% 0;
+  }
+}
+
+.proposal-polaroid-caption {
+  margin: 0;
+  padding-top: 10px;
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: #9d174d;
+  opacity: 0.88;
+}
+
+.proposal-polaroid-corner {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  z-index: 5;
+  font-size: 13px;
+  line-height: 1;
+  color: #f472b6;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+  animation: proposal-corner-heart 2.4s ease-in-out infinite;
+}
+
+@keyframes proposal-corner-heart {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  45% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+/* Enter + gentle drift (starts when section reveals) */
+.proposal-polaroid-motion {
+  opacity: 0;
+  transform: translateY(26px) scale(0.9) rotate(var(--tilt, 0deg));
+}
+
+.proposal-reveal-visible .proposal-polaroid-motion {
+  animation:
+    proposal-polaroid-pop 0.95s cubic-bezier(0.33, 1.24, 0.64, 1) calc(var(--photo-i, 0) * 0.13s) forwards,
+    proposal-polaroid-drift 5.5s ease-in-out calc(var(--photo-i, 0) * 0.13s + 0.95s) infinite;
+}
+
+/* Heart collage: float comes from slot wrapper — only pop the polaroid */
+.proposal-reveal-visible .proposal-polaroid-in-heart {
+  animation: proposal-polaroid-pop 0.85s cubic-bezier(0.33, 1.24, 0.64, 1) calc(var(--photo-i, 0) * 0.12s) forwards;
+}
+
+@keyframes proposal-polaroid-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.88) rotate(var(--tilt, 0deg));
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.03) rotate(var(--tilt, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes proposal-polaroid-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(var(--tilt, 0deg));
+  }
+}
